@@ -19,7 +19,7 @@ TypeOrmModule을 단독으로 import 할 경우 정적인 모듈이라 로드 �
 export class OrmModule {}
 ```
 
-해석하면 다음과 같다.
+해석하면 다음과 같다. 결과적으로 동적 모듈은 Repository<T> 또는 커스텀으로 만든 Repository가 providers와 exports에 저장되는 것이다. 
 
 <img width="726" alt="image" src="https://user-images.githubusercontent.com/13586185/158629517-a8ccdbe7-dd04-4bac-9dee-ae24bc13de3c.png">
 
