@@ -46,3 +46,5 @@ export const dynamicOrmModule = TypeOrmModule.forFeature([
 <img width="1287" alt="image" src="https://user-images.githubusercontent.com/13586185/158628354-b9133067-eb6e-43bd-bf23-eb52e74d6f60.png">
 
 제대로된 책이 없는 현 상황에서 공식 문서만 보고 전체적인 통찰력을 얻기는 많이 힘들기 때문에 소스 코드를 직접 분석할 수 밖에 없었다. 수 많은 써드 파티 라이브러리들이 동적 모듈로 구성되어있기 때문에 시간 내어 이들 소스를 뜯어서 라도 제대로 공부하는 것이 좋을 것이다. 
+
+저장소를 클론하여 Visual Studio Code를 통해 정의를 추적하는 식으로 코드를 알아볼 수 있다. 
