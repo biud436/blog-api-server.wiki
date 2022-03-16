@@ -19,7 +19,7 @@ TypeOrmModule을 단독으로 import 할 경우 정적인 모듈이라 로드 �
 export class OrmModule {}
 ```
 
-해석하면 다음과 같다. 결과적으로 동적 모듈은 Repository<T> 또는 커스텀으로 만든 Repository가 providers와 exports에 저장되는 것이다. 
+해석하면 다음과 같다. 결과적으로 동적 모듈은 Repository<T> 또는 커스텀으로 만든 Repository가 providers와 exports에 저장되는 것이다. 그런데 문제는 서버 시작 시, 바로 저장되는 게 아니라 동적으로 OrmModule이 로드된 순간에 한 번 로드 된다 (싱글턴이기 때문이다)
 
 <img width="726" alt="image" src="https://user-images.githubusercontent.com/13586185/158629517-a8ccdbe7-dd04-4bac-9dee-ae24bc13de3c.png">
 
@@ -37,6 +37,4 @@ export const dynamicOrmModule = TypeOrmModule.forFeature([
 이 모듈을 imports에 추가하면 `@EntityRepository`를 통해 주입된 Repository를 Service 파일에서 `@InjectRepository`를 통해 고유한 RepositoryToken 값을 검색하여 NestJS의 `injector`에서 찾을 수 있게 되면서 DI에 성공하게 된다.
 
 <img width="1287" alt="image" src="https://user-images.githubusercontent.com/13586185/158628354-b9133067-eb6e-43bd-bf23-eb52e74d6f60.png">
-
-
 
