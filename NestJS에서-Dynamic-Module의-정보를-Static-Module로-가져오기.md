@@ -41,4 +41,6 @@ export const dynamicOrmModule = TypeOrmModule.forFeature([
 
 이 모듈을 imports에 추가하면 `@EntityRepository`를 통해 주입된 Repository를 Service 파일에서 `@InjectRepository`를 통해 고유한 RepositoryToken 값을 검색하여 NestJS의 `injector`? `instance-loader`?에서 찾을 수 있게 되면서 DI에 성공하게 된다.
 
+@InjectRepository는 내부적으로 getRepositoryToken 함수로 만든 키 값으로 NestJS 고유 기능인 @Inject 데코레이터를 호출하여 DI할 Repository를 찾게 된다. 
+
 <img width="1287" alt="image" src="https://user-images.githubusercontent.com/13586185/158628354-b9133067-eb6e-43bd-bf23-eb52e74d6f60.png">
