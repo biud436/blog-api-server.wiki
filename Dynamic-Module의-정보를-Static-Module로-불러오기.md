@@ -1,6 +1,6 @@
 TypeOrmModule을 단독으로 import 할 경우 정적인 모듈이라 로드 순서가 빨라 providers 배열과 exports 배열이 비어있어 DI 오류가 발생한다. 
 
-하지만 아래와 같이 하면 나중에 로드된 providers와 exrpots의 정보가 TypeOrmModule에 담겨있게 된다.
+하지만 아래와 같이 하면 나중에 로드된 providers와 exports의 정보가 TypeOrmModule에 담겨있게 된다.
 
 따라서 모든 것이 제대로 임포트 된다.
 
@@ -19,6 +19,10 @@ TypeOrmModule을 단독으로 import 할 경우 정적인 모듈이라 로드 �
 export class OrmModule {}
 ```
 
+해석하면 다음과 같다.
+
+<img width="726" alt="image" src="https://user-images.githubusercontent.com/13586185/158629517-a8ccdbe7-dd04-4bac-9dee-ae24bc13de3c.png">
+
 아니면 아래와 같은 식으로 할 수도 있다.
 
 ```ts
@@ -33,4 +37,6 @@ export const dynamicOrmModule = TypeOrmModule.forFeature([
 이 모듈을 imports에 추가하면 `@EntityRepository`를 통해 주입된 Repository를 Service 파일에서 `@InjectRepository`를 통해 고유한 RepositoryToken 값을 검색하여 NestJS의 `injector`에서 찾을 수 있게 되면서 DI에 성공하게 된다.
 
 <img width="1287" alt="image" src="https://user-images.githubusercontent.com/13586185/158628354-b9133067-eb6e-43bd-bf23-eb52e74d6f60.png">
+
+
 
